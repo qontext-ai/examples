@@ -6,7 +6,16 @@ Demos and sample projects that use the [Qontext AI](https://qontext.ai) API for 
 
 ### Examples
 
-- **gemini-agent** ([`examples/gemini-agent`](examples/gemini-agent)) — Agent that answers prompts based on context saved in a Qontext vault. Follow the instructions in our Gemini Docs for the correct implementation.
+- **gemini-agent** ([`examples/gemini-agent`](examples/gemini-agent)) — ADK agent that rewrites follow-up queries and answers prompts grounded in Qontext hybrid search (`POST /v1/search/hybrid`) using the `google-genai` SDK (`gemini-2.5-flash` by default, configurable via `MODEL_NAME`).
+
+  **Setup & Authentication (Python 3.10+):**
+
+  ```bash
+  python3 -m venv .venv && source .venv/bin/activate
+  pip install -r examples/gemini-agent/requirements.txt
+  ```
+
+  Set `QONTEXT_API_KEY` directly (workspace is implicit in the API key; `vault_id` / `QONTEXT_VAULT_ID_SECRET` is no longer used), or set `GCP_PROJECT_ID` to load `QONTEXT_API_KEY_SECRET` from Google Cloud Secret Manager. Optional: `MODEL_NAME` (default `gemini-2.5-flash`), `GCP_LOCATION` (default `us-central1`), `QONTEXT_BASE_URL` (default `https://api.qontext.ai`).
 
 ### Skills
 
